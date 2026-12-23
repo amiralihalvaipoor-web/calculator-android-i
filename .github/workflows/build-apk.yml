@@ -37,6 +37,25 @@ jobs:
             libncursesw5-dev libffi-dev \
             libssl-dev cmake build-essential
 
+      - name: Prepare Android SDK
+        run: |
+          SDK=/usr/local/lib/android/sdk
+
+          mkdir -p "$SDK/tools/bin"
+
+          ln -sf \
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            "$SDK/tools/bin/sdkmanager"
+
+          test -x "$SDK/tools/bin/sdkmanager"
+
+          yes | "$SDK/tools/bin/sdkmanager" --licenses || true
+
+          "$SDK/tools/bin/sdkmanager" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip setuptools
